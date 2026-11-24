@@ -1,6 +1,5 @@
 
 ---
-import Layout from '../layouts/Layout.astro';
 import { getEntry } from 'astro:content';
 
 import AttentionData from './sections/AttentionData.astro';
@@ -12,33 +11,31 @@ const cieCodes = await getEntry('catalogs', 'cie10');
 const risk = await getEntry('catalogs', 'risk-management');
 ---
 
-<Layout>
-  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
-    <div class="mx-auto max-w-5xl">
+<main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
+  <div class="mx-auto max-w-5xl">
 
-      <header class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
-        <span>
-          **Registro Odontología · Sede Bello**
-          · Profesional: <b id="professional" class="text-slate-800">Juana Juanita</b>
-        </span>
+    <header class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+      <span>
+        <strong>Registro Odontología · Sede Bello</strong>
+        · Profesional: <b id="professional" class="text-slate-800">Juana Juanita</b>
+      </span>
 
-        <span>
-          Fecha: <b id="date" class="text-slate-800">21/03/2023</b>
-        </span>
-      </header>
+      <span>
+        Fecha: <b id="date" class="text-slate-800">21/03/2023</b>
+      </span>
+    </header>
 
-      <form class="space-y-4">
-        <AttentionData
-          consultationTypes={consultationTypes}
-          cieCodes={cieCodes}
-          risk={risk}
-        />
+    <form class="space-y-4">
+      <AttentionData
+        consultationTypes={consultationTypes}
+        cieCodes={cieCodes}
+        risk={risk}
+      />
 
-        <Procedures />
+      <Procedures />
 
-        <FormFooter />
-      </form>
+      <FormFooter />
+    </form>
 
-    </div>
-  </main>
-</Layout>
+  </div>
+</main>
