@@ -1,0 +1,104 @@
+
+---
+const { consultationTypes, cieCodes, risk } = Astro.props;
+---
+
+<section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+
+  <h2 class="mb-5 border-b border-slate-100 pb-3 text-base font-semibold text-sky-800">
+    Datos de la atención
+  </h2>
+
+  <div class="mb-4 max-w-md">
+    <label for="tipo" class="mb-1 block text-sm font-semibold text-slate-600">
+      Tipo de consulta *
+    </label>
+
+    <select
+      id="tipo"
+      class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
+    >
+      <option value="" selected disabled>Selecciona...</option>
+
+      {consultationTypes?.data.map(({ id, name }) => (
+        <option value={id}>{name}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+    <div>
+      <label for="cc" class="mb-1 block text-sm font-semibold text-slate-600">
+        Cédula / Identificación *
+      </label>
+
+      <input
+        type="text"
+        id="cc"
+        autocomplete="off"
+        class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
+      />
+    </div>
+
+    <div>
+      <label for="nombre" class="mb-1 block text-sm font-semibold text-slate-600">
+        Nombre del paciente *
+      </label>
+
+      <input
+        type="text"
+        id="nombre"
+        autocomplete="off"
+        class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
+      />
+    </div>
+
+  </div>
+
+  <div class="mt-4 max-w-xl">
+    <label for="dx" class="mb-1 block text-sm font-semibold text-slate-600">
+      Código Diagnóstico (CIE-10) *
+    </label>
+
+    <input
+      type="text"
+      id="dx"
+      list="cie"
+      placeholder="Código o descripción (ej. K021)"
+      autocomplete="off"
+      class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
+    />
+
+    <datalist id="cie">
+      {cieCodes?.data.map(({ name }) => (
+        <option value={name} />
+      ))}
+    </datalist>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-dashed border-slate-200 pt-4">
+
+    <span class="text-sm font-semibold text-slate-600">
+      Gestión de riesgo:
+    </span>
+
+    <div class="flex flex-wrap gap-2">
+      {risk?.data.map(({ id, name }) => (
+        <label
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800"
+          for={String(id)}
+        >
+          <input
+            type="checkbox"
+            id={String(id)}
+            class="accent-teal-600"
+          />
+          {name}
+        </label>
+      ))}
+    </div>
+
+  </div>
+
+</section>

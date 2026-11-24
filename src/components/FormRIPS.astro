@@ -1,9 +1,44 @@
----
 
 ---
+import Layout from '../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
 
-<div id="container">
-	<main>
-		<h1>RIPS</h1>
-	</main>
-</div>
+import AttentionData from './sections/AttentionData.astro';
+import Procedures from './sections/Procedures.astro';
+import FormFooter from './sections/FormFooter.astro';
+
+const consultationTypes = await getEntry('catalogs', 'consultation-types');
+const cieCodes = await getEntry('catalogs', 'cie10');
+const risk = await getEntry('catalogs', 'risk-management');
+---
+
+<Layout>
+  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+
+      <header class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+        <span>
+          **Registro Odontología · Sede Bello**
+          · Profesional: <b id="professional" class="text-slate-800">Juana Juanita</b>
+        </span>
+
+        <span>
+          Fecha: <b id="date" class="text-slate-800">21/03/2023</b>
+        </span>
+      </header>
+
+      <form class="space-y-4">
+        <AttentionData
+          consultationTypes={consultationTypes}
+          cieCodes={cieCodes}
+          risk={risk}
+        />
+
+        <Procedures />
+
+        <FormFooter />
+      </form>
+
+    </div>
+  </main>
+</Layout>
