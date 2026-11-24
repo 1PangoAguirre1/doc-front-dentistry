@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "Prenatal" },
+  { "id": 2, "name": "RIAS" },
+  { "id": 3, "name": "0-5 años" },
+  { "id": 4, "name": "R.C.V." },
+  { "id": 5, "name": "Fluorosis" },
+  { "id": 6, "name": "Evento adverso" },
+  { "id": 7, "name": "Otros" }
+]

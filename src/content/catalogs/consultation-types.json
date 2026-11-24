@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Tratamiento o PyP" },
+  { "id": 2, "name": "Historia valoración diagnóstica" },
+  { "id": 3, "name": "Prioritaria programada" },
+  { "id": 4, "name": "Prioritaria no programada" },
+  { "id": 5, "name": "Cita incumplida" },
+  { "id": 6, "name": "Sin asignar - Sin derecho" }
+]

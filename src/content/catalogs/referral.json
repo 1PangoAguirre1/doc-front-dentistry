@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Remisión cirugía" },
+  { "id": 2, "name": "Remisión endodoncia" },
+  { "id": 3, "name": "Remisión odontopediatría" }
+]
