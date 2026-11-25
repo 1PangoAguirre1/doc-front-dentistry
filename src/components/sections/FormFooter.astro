@@ -6,11 +6,21 @@
       Sin procedimientos marcados aún.
     </div>
 
-    <div id="msg" aria-live="polite" class="text-sm font-semibold"></div>
+    <div
+      id="msg"
+      aria-live="polite"
+      role="alert"
+      class="mt-2 text-sm font-semibold"
+    ></div>
   </div>
 
   <div class="flex flex-wrap items-center gap-2">
-    <label class="pill" for="ctrl"><input type="checkbox" id="ctrl"><span>Paciente controlado / terminado</span></label>
+
+    <label class="pill" for="ctrl">
+      <input type="checkbox" id="ctrl" disabled />
+      <span>Paciente controlado / terminado</span>
+    </label>
+
     <button
       type="button"
       class="h-10 rounded-lg border border-slate-300 bg-slate-50 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
@@ -27,5 +37,4 @@
     </button>
 
   </div>
-
 </footer>
