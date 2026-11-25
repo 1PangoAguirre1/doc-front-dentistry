@@ -1,0 +1,17 @@
+---
+import { ERROR_CLASS, LABEL_CLASS } from './ui';
+
+interface Props {
+  id: string;
+  label: string;
+  class?: string;
+}
+
+const { id, label, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <label for={id} class={LABEL_CLASS}>{label}</label>
+  <slot />
+  <p id={`error-${id}`} class={ERROR_CLASS}></p>
+</div>

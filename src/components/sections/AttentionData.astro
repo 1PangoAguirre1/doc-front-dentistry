@@ -1,160 +1,88 @@
-
 ---
+import CheckChip from './formAttention/CheckChip.astro';
+import Field from './formAttention/Field.astro';
+import { INPUT_CLASS, LEGEND_CLASS } from './formAttention/ui';
+
 const { consultationTypes, cieCodes, risk } = Astro.props;
 ---
 
 <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-
   <h2 class="mb-5 border-b border-slate-100 pb-3 text-base font-semibold text-sky-800">
     Datos de la atención
   </h2>
 
-  <!-- Tipo de consulta -->
-  <div class="mb-5 max-w-md">
-    <label
-      for="tipo"
-      class="mb-1 block text-sm font-semibold text-slate-600"
-    >
-      Tipo de consulta *
-    </label>
-
-    <select
-      id="tipo"
-      name="tipo"
-      class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
-    >
+  <Field id="tipo" label="Tipo de consulta *" class="mb-5 max-w-md">
+    <select id="tipo" name="tipo" class={INPUT_CLASS}>
       <option value="" selected disabled>Selecciona...</option>
-
       {consultationTypes?.data.map(({ id, name }) => (
         <option value={id}>{name}</option>
       ))}
     </select>
-  </div>
+  </Field>
 
-  <!-- Datos del paciente -->
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <fieldset id="datos" disabled class="min-w-0 space-y-5 border-0 p-0">
 
-    <div>
-      <label
-        for="cc"
-        class="mb-1 block text-sm font-semibold text-slate-600"
-      >
-        Cédula / Identificación *
-      </label>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Field id="cc" label="Cédula / Identificación *">
+        <input id="cc" name="cc" type="text" autocomplete="off" class={INPUT_CLASS} />
+      </Field>
 
-      <input
-        type="text"
-        id="cc"
-        name="cc"
-        autocomplete="off"
-        class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
-      />
+      <Field id="nombre" label="Nombre del paciente *">
+        <input id="nombre" name="nombre" type="text" autocomplete="off" class={INPUT_CLASS} />
+      </Field>
     </div>
 
-    <div>
-      <label
-        for="nombre"
-        class="mb-1 block text-sm font-semibold text-slate-600"
-      >
-        Nombre del paciente *
-      </label>
-
+    <Field id="dx" label="Código Diagnóstico (CIE-10) *" class="max-w-xl">
       <input
+        id="dx"
+        name="dx"
         type="text"
-        id="nombre"
-        name="nombre"
+        list="cie"
+        placeholder="Código o descripción (ej. K021)"
         autocomplete="off"
-        class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
+        class={INPUT_CLASS}
       />
-    </div>
+      <datalist id="cie">
+        {cieCodes?.data.map(({ name }) => <option value={name} />)}
+      </datalist>
+    </Field>
 
-  </div>
-
-  <!-- Diagnóstico -->
-  <div class="mt-5 max-w-xl">
-    <label
-      for="dx"
-      class="mb-1 block text-sm font-semibold text-slate-600"
+    <fieldset
+      id="priority-section"
+      hidden
+      class="border-t border-dashed border-slate-200 pt-4"
     >
-      Código Diagnóstico (CIE-10) *
-    </label>
-
-    <input
-      type="text"
-      id="dx"
-      name="dx"
-      list="cie"
-      placeholder="Código o descripción (ej. K021)"
-      autocomplete="off"
-      class="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
-    />
-
-    <datalist id="cie">
-      {cieCodes?.data.map(({ name }) => (
-        <option value={name} />
-      ))}
-    </datalist>
-  </div>
-
-  <!-- Atención prioritaria -->
-  <fieldset class="mt-5 border-t border-dashed border-slate-200 pt-4">
-    <legend class="mb-3 text-sm font-semibold text-slate-600">
-      Atención prioritaria
-    </legend>
-
-    <div class="flex flex-wrap gap-3">
-
-      <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800">
-        <input
-          type="checkbox"
+      <legend class={LEGEND_CLASS}>Atención prioritaria</legend>
+      <div class="flex flex-wrap gap-3">
+        <CheckChip
           id="historia-prioritaria"
           name="atencionPrioritaria"
           value="historia_prioritaria"
-          class="accent-teal-600"
+          label="Historia de consulta prioritaria"
         />
-        Historia de consulta prioritaria
-      </label>
-
-      <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800">
-        <input
-          type="checkbox"
+        <CheckChip
           id="procedimiento-provisional"
           name="atencionPrioritaria"
           value="procedimiento_provisional"
-          class="accent-teal-600"
+          label="Procedimiento provisional"
         />
-        Procedimiento provisional
-      </label>
+      </div>
+    </fieldset>
 
-    </div>
-  </fieldset>
-
-  <!-- Gestión de riesgo -->
-  <fieldset class="mt-5 border-t border-dashed border-slate-200 pt-4">
-
-    <legend class="mb-3 text-sm font-semibold text-slate-600">
-      Gestión de riesgo
-    </legend>
-
-    <div class="flex flex-wrap gap-2">
-
-      {risk?.data.map(({ id, name }) => (
-        <label
-          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800"
-          for={`risk-${id}`}
-        >
-          <input
-            type="checkbox"
+    <fieldset class="border-t border-dashed border-slate-200 pt-4">
+      <legend class={LEGEND_CLASS}>Gestión de riesgo</legend>
+      <div class="flex flex-wrap gap-2">
+        {risk?.data.map(({ id, name }) => (
+          <CheckChip
             id={`risk-${id}`}
             name="gestionRiesgo"
             value={id}
-            class="accent-teal-600"
+            label={name}
+            shape="full"
           />
-          {name}
-        </label>
-      ))}
+        ))}
+      </div>
+    </fieldset>
 
-    </div>
   </fieldset>
-
 </section>
