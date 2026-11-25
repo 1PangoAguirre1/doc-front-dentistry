@@ -14,7 +14,7 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
   <Field id="tipo" label="Tipo de consulta *" class="mb-5 max-w-md">
     <select id="tipo" name="tipo" class={INPUT_CLASS}>
       <option value="" selected disabled>Selecciona...</option>
-      {consultationTypes?.data.map(({ id, name }) => (
+      {consultationTypes?.data.map(({ id, name }: { id: string | number; name: string }) => (
         <option value={id}>{name}</option>
       ))}
     </select>
@@ -43,7 +43,7 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
         class={INPUT_CLASS}
       />
       <datalist id="cie">
-        {cieCodes?.data.map(({ name }) => <option value={name} />)}
+        {cieCodes?.data.map(({ name }: { name: string }) => <option value={name} />)}
       </datalist>
     </Field>
 
@@ -72,7 +72,7 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
     <fieldset class="border-t border-dashed border-slate-200 pt-4">
       <legend class={LEGEND_CLASS}>Gestión de riesgo</legend>
       <div class="flex flex-wrap gap-2">
-        {risk?.data.map(({ id, name }) => (
+        {risk?.data.map(({ id, name }: { id: string; name: string }) => (
           <CheckChip
             id={`risk-${id}`}
             name="gestionRiesgo"

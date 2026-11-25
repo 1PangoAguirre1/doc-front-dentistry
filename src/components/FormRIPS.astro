@@ -13,7 +13,7 @@ const [consultationTypes, cieCodes, risk] = await Promise.all([
 ]);
 
 const categories = await Promise.all(
-  CATEGORIES.map(async ({ id, title }) => {
+  CATEGORIES.map(async ({ id, title }: { id: string; title: string }) => {
     const entry = await getEntry('catalogs', id);
     if (!entry) throw new Error(`Falta el catálogo "${id}"`);
     return { id, title, activities: entry.data };

@@ -11,7 +11,7 @@ const { categories } = Astro.props;
 
 <section class="flex flex-col gap-3">
   <div id="cats" class="flex flex-col gap-3">
-    {categories.map((category) => (
+    {categories.map((category: Category) => (
       <details
         class="overflow-hidden rounded-lg border border-slate-200 bg-white"
         data-category={category.id}
