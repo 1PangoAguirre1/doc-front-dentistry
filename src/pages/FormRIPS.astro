@@ -1,0 +1,57 @@
+---
+import { getEntry } from 'astro:content';
+
+import AttentionData from '../components/sections/AttentionData.astro';
+import Procedures from '../components/sections/Procedures.astro';
+import FormFooter from '../components/sections/FormFooter.astro';
+import { CATEGORIES } from '../scripts/dentistry/constants';
+import Layout from '../layouts/Layout.astro';
+
+const [consultationTypes, cieCodes, risk] = await Promise.all([
+  getEntry('catalogs', 'consultation-types'),
+  getEntry('catalogs', 'cie10'),
+  getEntry('catalogs', 'risk-management'),
+]);
+
+const categories = await Promise.all(
+  CATEGORIES.map(async ({ id, title }: { id: string; title: string }) => {
+    const entry = await getEntry('catalogs', id);
+    if (!entry) throw new Error(`Falta el catálogo "${id}"`);
+    return { id, title, activities: entry.data };
+  }),
+);
+---
+<Layout>
+  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+
+      <header class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+        <span>
+          <strong>Registro Odontología · Sede Bello</strong>
+          · Profesional: <b id="professional" class="text-slate-800">Juana Juanita</b>
+        </span>
+
+        <span>
+          Fecha: <b id="date" class="text-slate-800">21/03/2023</b>
+        </span>
+      </header>
+
+      <form class="space-y-4">
+        <AttentionData
+          consultationTypes={consultationTypes}
+          cieCodes={cieCodes}
+          risk={risk}
+        />
+
+        <Procedures categories={categories} />
+
+        <FormFooter />
+      </form>
+
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/dentistry/main';
+</script>
