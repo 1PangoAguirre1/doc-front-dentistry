@@ -1,14 +1,24 @@
-
 ---
 import { getEntry } from 'astro:content';
 
 import AttentionData from './sections/AttentionData.astro';
 import Procedures from './sections/Procedures.astro';
 import FormFooter from './sections/FormFooter.astro';
+import { CATEGORIES } from '../scripts/dentistry/constants';
 
-const consultationTypes = await getEntry('catalogs', 'consultation-types');
-const cieCodes = await getEntry('catalogs', 'cie10');
-const risk = await getEntry('catalogs', 'risk-management');
+const [consultationTypes, cieCodes, risk] = await Promise.all([
+  getEntry('catalogs', 'consultation-types'),
+  getEntry('catalogs', 'cie10'),
+  getEntry('catalogs', 'risk-management'),
+]);
+
+const categories = await Promise.all(
+  CATEGORIES.map(async ({ id, title }) => {
+    const entry = await getEntry('catalogs', id);
+    if (!entry) throw new Error(`Falta el catálogo "${id}"`);
+    return { id, title, activities: entry.data };
+  }),
+);
 ---
 
 <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
@@ -32,10 +42,14 @@ const risk = await getEntry('catalogs', 'risk-management');
         risk={risk}
       />
 
-      <Procedures />
+      <Procedures categories={categories} />
 
       <FormFooter />
     </form>
 
   </div>
 </main>
+
+<script>
+  import '../scripts/dentistry/main';
+</script>
