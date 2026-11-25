@@ -18,3 +18,7 @@ export const controlledCheckbox = el<HTMLInputElement>('#ctrl');
 export const provisionalCheckbox = el<HTMLInputElement>(
   '#procedimiento-provisional',
 );
+export const diagnosisInput = el<HTMLInputElement>('#dx');
+export const riskCheckboxes = document.querySelectorAll<HTMLInputElement>(
+  'input[name="gestionRiesgo"]',
+);

@@ -10,6 +10,8 @@ import {
   lockMessage,
   prioritySection,
   summaryOutput,
+  diagnosisInput,
+  riskCheckboxes,
 } from './elements';
 import {
   getBlockedCategories,
@@ -37,6 +39,14 @@ function applyCleanups(): void {
 
   if (!isEffective(state.typeId)) {
     resetActivities();
+
+    diagnosisInput.value = '';
+
+    riskCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
+    controlledCheckbox.checked = false;
     return;
   }
 

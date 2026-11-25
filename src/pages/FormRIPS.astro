@@ -32,7 +32,7 @@ const categories = await Promise.all(
         </span>
 
         <span>
-          Fecha: <b id="date" class="text-slate-800">21/03/2023</b>
+          Fecha: <b id="date" class="text-slate-800">{new Date().toLocaleDateString('es-CO', {day: '2-digit',month: '2-digit',year: '2-digit'})}</b>
         </span>
       </header>
 

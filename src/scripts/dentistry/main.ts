@@ -33,6 +33,7 @@ form.addEventListener('submit', (event) => {
     'Guardado simulado correctamente. Los datos están preparados para enviarse a la API.',
     false,
   );
+  form.reset();
 });
 
 clearButton.addEventListener('click', () => {
