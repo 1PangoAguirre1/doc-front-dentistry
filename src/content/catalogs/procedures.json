@@ -1,6 +1,24 @@
 [
-  { "id": 1, "name": "Rayos X" },
-  { "id": 2, "name": "Medicamentos" },
-  { "id": 3, "name": "Incapacidades" },
-  { "id": 4, "name": "Ambientación a la consulta" }
+  {
+    "id": 1,
+    "name": "Rayos X",
+    "control": "quantity"
+  },
+  {
+    "id": 2,
+    "name": "Medicamentos",
+    "control": "quantity"
+  },
+  {
+    "id": 3,
+    "name": "Incapacidades",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  },
+  {
+    "id": 4,
+    "name": "Ambientación a la consulta",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  }
 ]

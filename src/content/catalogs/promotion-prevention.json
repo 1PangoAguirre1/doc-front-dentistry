@@ -1,10 +1,41 @@
 [
-  { "id": 1, "name": "Detartraje" },
-  { "id": 2, "name": "Curetaje" },
-  { "id": 3, "name": "Sellantes" },
-  { "id": 4, "name": "Control placa" },
-  { "id": 5, "name": "Terapia mantenimiento" },
-  { "id": 6, "name": "Barniz de flúor" },
-  { "id": 7, "name": "Topicación de flúor" }
-
+  {
+    "id": 1,
+    "name": "Detartraje",
+    "control": "quantity"
+  },
+  {
+    "id": 2,
+    "name": "Curetaje",
+    "control": "quantity"
+  },
+  {
+    "id": 3,
+    "name": "Sellantes",
+    "control": "quantity"
+  },
+  {
+    "id": 4,
+    "name": "Control placa",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  },
+  {
+    "id": 5,
+    "name": "Terapia mantenimiento",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  },
+  {
+    "id": 6,
+    "name": "Barniz de flúor",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  },
+  {
+    "id": 7,
+    "name": "Topicación de flúor",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  }
 ]

@@ -6,6 +6,17 @@ const catalogSchema = z.array(
   z.object({
     id: z.int(),
     name: z.string(),
+
+    control: z.enum(["quantity", "toggle", "select"]).optional(),
+
+    toggleLabel: z.string().optional(),
+
+    options: z.array(
+      z.object({
+        value: z.string(),
+        label: z.string(),
+      })
+    ).optional(),
   })
 );
 

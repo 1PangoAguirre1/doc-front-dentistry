@@ -1,5 +1,38 @@
 [
-  { "id": 1, "name": "Remisión cirugía" },
-  { "id": 2, "name": "Remisión endodoncia" },
-  { "id": 3, "name": "Remisión odontopediatría" }
+  {
+    "id": 1,
+    "name": "Remisión cirugía",
+    "control": "select",
+    "options": [
+      {
+        "value": "INTERNO",
+        "label": "Interno"
+      },
+      {
+        "value": "EXTERNO",
+        "label": "Externo"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Remisión endodoncia",
+    "control": "select",
+    "options": [
+      {
+        "value": "INTERNO",
+        "label": "Interno"
+      },
+      {
+        "value": "EXTERNO",
+        "label": "Externo"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Remisión odontopediatría",
+    "control": "toggle",
+    "toggleLabel": "Interno"
+  }
 ]

@@ -1,7 +1,27 @@
 [
-  { "id": 1, "name": "Endodoncia unirradicular" },
-  { "id": 2, "name": "Endodoncia birradicular" },
-  { "id": 3, "name": "Endodoncia multirradicular" },
-  { "id": 4, "name": "Endodoncia en temporales" },
-  { "id": 5, "name": "Desobturación" }
+  {
+    "id": 1,
+    "name": "Endodoncia unirradicular",
+    "control": "quantity"
+  },
+  {
+    "id": 2,
+    "name": "Endodoncia birradicular",
+    "control": "quantity"
+  },
+  {
+    "id": 3,
+    "name": "Endodoncia multirradicular",
+    "control": "quantity"
+  },
+  {
+    "id": 4,
+    "name": "Endodoncia en temporales",
+    "control": "quantity"
+  },
+  {
+    "id": 5,
+    "name": "Desobturación",
+    "control": "quantity"
+  }
 ]

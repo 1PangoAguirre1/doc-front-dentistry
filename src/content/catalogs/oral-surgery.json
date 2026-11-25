@@ -1,10 +1,28 @@
 [
-  { "id": 1, "name": "Detartraje" },
-  { "id": 2, "name": "Curetaje" },
-  { "id": 3, "name": "Sellantes" },
-  { "id": 4, "name": "Control placa" },
-  { "id": 5, "name": "Terapia mantenimiento" },
-  { "id": 6, "name": "Barniz de flúor" },
-  { "id": 7, "name": "Topicación de flúor" }
-
+  {
+    "id": 1,
+    "name": "Frenectomía",
+    "control": "quantity"
+  },
+  {
+    "id": 2,
+    "name": "Cirugías",
+    "control": "quantity"
+  },
+  {
+    "id": 3,
+    "name": "Exodoncias temporales",
+    "control": "quantity"
+  },
+  {
+    "id": 4,
+    "name": "Exodoncias permanentes",
+    "control": "quantity"
+  },
+  {
+    "id": 5,
+    "name": "Retiro de sutura",
+    "control": "toggle",
+    "toggleLabel": "Sí"
+  }
 ]
