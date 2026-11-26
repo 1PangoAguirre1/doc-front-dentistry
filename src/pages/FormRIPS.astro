@@ -7,10 +7,11 @@ import FormFooter from '../components/sections/FormFooter.astro';
 import { CATEGORIES } from '../scripts/dentistry/constants';
 import Layout from '../layouts/Layout.astro';
 
-const [consultationTypes, cieCodes, risk] = await Promise.all([
+const [consultationTypes, cieCodes, risk, priority] = await Promise.all([
   getEntry('catalogs', 'consultation-types'),
   getEntry('catalogs', 'cie10'),
   getEntry('catalogs', 'risk-management'),
+  getEntry('catalogs', 'priority'),
 ]);
 
 const categories = await Promise.all(
@@ -41,6 +42,7 @@ const categories = await Promise.all(
           consultationTypes={consultationTypes}
           cieCodes={cieCodes}
           risk={risk}
+          priority={priority}
         />
 
         <Procedures categories={categories} />

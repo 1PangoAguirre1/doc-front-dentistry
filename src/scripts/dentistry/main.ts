@@ -4,7 +4,7 @@ import {
   categoriesContainer,
   clearButton,
   form,
-  provisionalCheckbox,
+  prioritySection,
   typeSelect,
 } from './elements';
 import { buildPayload } from './payload';
@@ -50,7 +50,7 @@ typeSelect.addEventListener('change', () => {
   render();
 });
 
-provisionalCheckbox.addEventListener('change', render);
+prioritySection.addEventListener('change', render);
 
 // Cantidades (+ / -)
 categoriesContainer.addEventListener('click', (event) => {

@@ -39,7 +39,7 @@ export function getTreatmentsToClear(state: FormState): Activity[] {
 
 const MESSAGES: Record<Violation['code'], string> = {
   PROVISIONAL_NEEDS_REFERRAL:
-    'Procedimiento provisional: debes seleccionar al menos una remisión (cirugía, endodoncia u odontopediatría).',
+    'Atención prioritaria: debes seleccionar al menos una remisión (cirugía, endodoncia u odontopediatría).',
   AMBIENTATION_NEEDS_REFERRAL:
     'Ambientación a la consulta: debes seleccionar al menos una remisión.',
   AMBIENTATION_BLOCKS_TREATMENTS:

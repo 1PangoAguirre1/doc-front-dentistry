@@ -11,6 +11,20 @@ function valueOf(selector: string): string | undefined {
   return document.querySelector<HTMLInputElement>(selector)?.value.trim();
 }
 
+function resolveDiagnosisId(): string | undefined {
+  const rawValue = valueOf('#dx');
+  if (!rawValue) return rawValue;
+
+  const options = document.querySelectorAll<HTMLOptionElement>('#cie option');
+  for (const option of options) {
+    if (option.value === rawValue) {
+      return option.dataset.id ?? rawValue;
+    }
+  }
+
+  return rawValue;
+}
+
 export function buildPayload(state: FormState) {
   return {
     patient: {
@@ -19,7 +33,7 @@ export function buildPayload(state: FormState) {
     },
     attention: {
       consultationTypeId: Number(state.typeId),
-      diagnosis: valueOf('#dx'),
+      diagnosisId: resolveDiagnosisId(),
       priority: checkedValues('atencionPrioritaria'),
       riskManagement: checkedValues('gestionRiesgo'),
       controlled: controlledCheckbox.checked,
@@ -30,7 +44,6 @@ export function buildPayload(state: FormState) {
         category: categoryId,
         activityId: id,
         name,
-        control,
         value,
       })),
   };

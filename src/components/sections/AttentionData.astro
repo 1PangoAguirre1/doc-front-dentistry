@@ -3,7 +3,7 @@ import CheckChip from './formAttention/CheckChip.astro';
 import Field from './formAttention/Field.astro';
 import { INPUT_CLASS, LEGEND_CLASS } from './formAttention/ui';
 
-const { consultationTypes, cieCodes, risk } = Astro.props;
+const { consultationTypes, cieCodes, risk, priority } = Astro.props;
 ---
 
 <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -43,7 +43,11 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
         class={INPUT_CLASS}
       />
       <datalist id="cie">
-        {cieCodes?.data.map(({ name }: { name: string }) => <option value={name} />)}
+        {cieCodes?.data.map(({ id, name }: { id: string; name: string }) => (
+          <option value={name} data-id={id}>
+            {name}
+          </option>
+        ))}
       </datalist>
     </Field>
 
@@ -54,18 +58,14 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
     >
       <legend class={LEGEND_CLASS}>Atención prioritaria</legend>
       <div class="flex flex-wrap gap-3">
-        <CheckChip
-          id="historia-prioritaria"
-          name="atencionPrioritaria"
-          value="historia_prioritaria"
-          label="Historia de consulta prioritaria"
-        />
-        <CheckChip
-          id="procedimiento-provisional"
-          name="atencionPrioritaria"
-          value="procedimiento_provisional"
-          label="Procedimiento provisional"
-        />
+        {priority?.data.map(({ id, name }: { id: string; name: string }) => (
+          <CheckChip
+            id={`priority-${id}`}
+            name="atencionPrioritaria"
+            value={id}
+            label={name}
+          />
+        ))}
       </div>
     </fieldset>
 
@@ -76,7 +76,7 @@ const { consultationTypes, cieCodes, risk } = Astro.props;
           <CheckChip
             id={`risk-${id}`}
             name="gestionRiesgo"
-            value={name}
+            value={id}
             label={name}
             shape="full"
           />

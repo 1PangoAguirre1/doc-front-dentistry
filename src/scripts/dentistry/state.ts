@@ -1,11 +1,15 @@
 import { readActivities } from './dom';
-import { provisionalCheckbox, typeSelect } from './elements';
+import { priorityCheckboxes, typeSelect } from './elements';
 import type { FormState } from './types';
+
+function hasPrioritySelected(): boolean {
+  return Array.from(priorityCheckboxes).some((checkbox) => checkbox.checked);
+}
 
 export function readState(): FormState {
   return {
     typeId: typeSelect.value,
-    provisional: provisionalCheckbox.checked,
+    provisional: hasPrioritySelected(),
     activities: readActivities(),
   };
 }
