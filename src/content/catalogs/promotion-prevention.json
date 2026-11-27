@@ -31,11 +31,5 @@
     "name": "Barniz de flúor",
     "control": "toggle",
     "toggleLabel": "Sí"
-  },
-  {
-    "id": 7,
-    "name": "Topicación de flúor",
-    "control": "toggle",
-    "toggleLabel": "Sí"
   }
 ]
