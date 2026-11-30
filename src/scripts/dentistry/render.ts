@@ -8,6 +8,7 @@ import {
   categoriesContainer,
   controlledCheckbox,
   lockMessage,
+  priorityCheckboxes,
   prioritySection,
   summaryOutput,
   diagnosisInput,
@@ -22,6 +23,7 @@ import {
 } from './rules';
 import { readState } from './state';
 import { buildSummary } from './summary';
+import { AMBIENTATION_ID } from './constants';
 
 const CLEARED_NOTICE =
   'Ambientación activada: se eliminaron los tratamientos odontológicos incompatibles que estaban seleccionados.';
@@ -42,12 +44,36 @@ function applyCleanups(): void {
 
     diagnosisInput.value = '';
 
+    priorityCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
     riskCheckboxes.forEach((checkbox) => {
       checkbox.checked = false;
     });
 
     controlledCheckbox.checked = false;
     return;
+  }
+
+  const ambientationSelected = state.activities.some(
+    (activity) =>
+      activity.id === AMBIENTATION_ID && activity.selected,
+  );
+
+  if (ambientationSelected) {
+    // Clear diagnosis.
+    diagnosisInput.value = '';
+
+    // Clear priority options.
+    priorityCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
+    // Clear risk management options.
+    riskCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
   }
 
   const toClear = getTreatmentsToClear(state);
@@ -68,22 +94,12 @@ export function render(): void {
   // Datos de atención
   attentionFields.disabled = !hasType;
   controlledCheckbox.disabled = !hasType;
-
-  // Atención prioritaria (solo tipos 3 y 4)
-  const priority = isPriority(state.typeId);
-  prioritySection.hidden = !priority;
-
-  if (!priority) {
-    prioritySection
-      .querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
-      .forEach((input) => {
-        input.checked = false;
-      });
-  }
-
   // Actividades
   const blocked = getBlockedCategories(state);
-  setActivitiesEnabled((categoryId) => effective && !blocked.includes(categoryId));
+  setActivitiesEnabled((categoryId, activityId) =>
+    effective &&
+    (!blocked.includes(categoryId) || activityId === AMBIENTATION_ID),
+  );
 
   lockMessage.hidden = effective;
   lockMessage.textContent = hasType

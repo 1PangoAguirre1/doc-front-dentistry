@@ -11,18 +11,20 @@ function valueOf(selector: string): string | undefined {
   return document.querySelector<HTMLInputElement>(selector)?.value.trim();
 }
 
-function resolveDiagnosisId(): string | undefined {
+function resolveDiagnosisId(): number | null {
   const rawValue = valueOf('#dx');
-  if (!rawValue) return rawValue;
+
+  if (!rawValue) return null;
 
   const options = document.querySelectorAll<HTMLOptionElement>('#cie option');
+
   for (const option of options) {
     if (option.value === rawValue) {
-      return option.dataset.id ?? rawValue;
+      return Number(option.dataset.id ?? rawValue);
     }
   }
 
-  return rawValue;
+  return Number(rawValue);
 }
 
 export function buildPayload(state: FormState) {

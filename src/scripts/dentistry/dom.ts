@@ -116,12 +116,15 @@ export function resetActivities(ids?: string[]): void {
   }
 }
 
-/** Habilita o bloquea los controles de cada fila según su categoría. */
+/** Habilita o bloquea los controles según la categoría y actividad. */
 export function setActivitiesEnabled(
-  isEnabled: (categoryId: string) => boolean,
+  isEnabled: (categoryId: string, activityId: string) => boolean,
 ): void {
   for (const row of rows) {
-    const enabled = isEnabled(categoryOf(row));
+    const enabled = isEnabled(
+      categoryOf(row),
+      row.dataset.activity ?? '',
+    );
 
     row
       .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
@@ -131,10 +134,13 @@ export function setActivitiesEnabled(
         control.disabled = !enabled;
       });
 
-    // El botón de disminuir también depende de la cantidad
+    // El botón de disminuir también depende de la cantidad.
     const decrease = row.querySelector<HTMLButtonElement>(
       '[data-action="decrease"]',
     );
-    if (decrease) decrease.disabled = !enabled || getQuantity(row) === 0;
+
+    if (decrease) {
+      decrease.disabled = !enabled || getQuantity(row) === 0;
+    }
   }
 }

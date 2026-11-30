@@ -1,32 +1,9 @@
+
 ---
-import ActivityRow from './formProcedures/ActivityRow.astro';
-import type { Category } from './formProcedures/types';
-
-interface Props {
-  categories: Category[];
-}
-
-const { categories } = Astro.props;
 ---
 
 <section class="flex flex-col gap-3">
   <div id="cats" class="flex flex-col gap-3">
-    {categories.map((category: Category) => (
-      <details
-        class="overflow-hidden rounded-lg border border-slate-200 bg-white"
-        data-category={category.id}
-      >
-        <summary class="cursor-pointer bg-sky-50 px-4 py-3 font-semibold text-sky-800">
-          {category.title}
-        </summary>
-
-        <div class="grid grid-cols-1 gap-x-6 px-4 sm:grid-cols-2">
-          {category.activities.map((activity) => (
-            <ActivityRow categoryId={category.id} activity={activity} />
-          ))}
-        </div>
-      </details>
-    ))}
   </div>
 
   <div

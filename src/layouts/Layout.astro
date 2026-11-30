@@ -31,3 +31,25 @@ import '../styles/global.css';
 			margin: 0;
 		}
 </style>
+
+<script>
+  const isLoginPage = window.location.pathname === '/login';
+
+  if (!isLoginPage) {
+    try {
+      const response = await fetch(
+        'http://10.91.15.250:8000/api/accounts/me',
+        {
+          credentials: 'include',
+        },
+      );
+
+      if (!response.ok) {
+        window.location.replace('/login');
+      }
+    } catch (error) {
+      console.error('Error al verificar la sesión:', error);
+      window.location.replace('/login');
+    }
+  }
+</script>

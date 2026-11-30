@@ -1,3 +1,4 @@
+
 import { AMBIENTATION_ID } from './constants';
 import { changeQuantity, getRowFromTarget, resetActivities } from './dom';
 import {
@@ -17,7 +18,9 @@ import {
   validate,
 } from './validation';
 
-form.addEventListener('submit', (event) => {
+const API_URL = 'http://10.91.15.250:8000/api/records/';
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const state = readState();
@@ -25,15 +28,39 @@ form.addEventListener('submit', (event) => {
 
   const payload = buildPayload(state);
 
-  // Simulación del envío
-  console.log('Datos preparados para enviar a la API:', payload);
-  console.log('JSON generado:', JSON.stringify(payload, null, 2));
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
 
-  showMessage(
-    'Guardado simulado correctamente. Los datos están preparados para enviarse a la API.',
-    false,
-  );
-  form.reset();
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Error del backend:', data);
+      throw new Error(JSON.stringify(data));
+    }
+
+    console.log('Registro guardado:', data);
+
+    showMessage('Registro guardado correctamente.', false);
+    form.reset();
+    resetActivities();
+    render();
+  } catch (error) {
+    console.error('Error al enviar el registro:', error);
+
+    const message =
+      error instanceof Error
+        ? error.message
+        : 'No fue posible conectar con el servidor.';
+
+    showMessage(message, true);
+  }
 });
 
 clearButton.addEventListener('click', () => {
@@ -52,7 +79,7 @@ typeSelect.addEventListener('change', () => {
 
 prioritySection.addEventListener('change', render);
 
-// Cantidades (+ / -)
+// Quantities (+ / -)
 categoriesContainer.addEventListener('click', (event) => {
   if (!(event.target instanceof HTMLElement)) return;
 
@@ -68,11 +95,10 @@ categoriesContainer.addEventListener('click', (event) => {
   render();
 });
 
-// Toggles y selects
+// Toggles and selects
 categoriesContainer.addEventListener('change', (event) => {
   if (!(event.target instanceof HTMLElement)) return;
 
-  // Al activar/desactivar Ambientación se descarta el aviso anterior
   if (getRowFromTarget(event.target)?.dataset.activity === AMBIENTATION_ID) {
     clearNotice();
   }
@@ -80,5 +106,5 @@ categoriesContainer.addEventListener('change', (event) => {
   render();
 });
 
-// Estado inicial
+// Initial state
 render();

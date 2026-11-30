@@ -1,9 +1,8 @@
+
 ---
 import CheckChip from './formAttention/CheckChip.astro';
 import Field from './formAttention/Field.astro';
 import { INPUT_CLASS, LEGEND_CLASS } from './formAttention/ui';
-
-const { consultationTypes, cieCodes, risk, priority } = Astro.props;
 ---
 
 <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -14,9 +13,6 @@ const { consultationTypes, cieCodes, risk, priority } = Astro.props;
   <Field id="tipo" label="Tipo de consulta *" class="mb-5 max-w-md">
     <select id="tipo" name="tipo" class={INPUT_CLASS}>
       <option value="" selected disabled>Selecciona...</option>
-      {consultationTypes?.data.map(({ id, name }: { id: string | number; name: string }) => (
-        <option value={id}>{name}</option>
-      ))}
     </select>
   </Field>
 
@@ -42,46 +38,20 @@ const { consultationTypes, cieCodes, risk, priority } = Astro.props;
         autocomplete="off"
         class={INPUT_CLASS}
       />
-      <datalist id="cie">
-        {cieCodes?.data.map(({ id, name }: { id: string; name: string }) => (
-          <option value={name} data-id={id}>
-            {name}
-          </option>
-        ))}
-      </datalist>
+      <datalist id="cie"></datalist>
     </Field>
 
     <fieldset
       id="priority-section"
-      hidden
       class="border-t border-dashed border-slate-200 pt-4"
     >
       <legend class={LEGEND_CLASS}>Atención prioritaria</legend>
-      <div class="flex flex-wrap gap-3">
-        {priority?.data.map(({ id, name }: { id: string; name: string }) => (
-          <CheckChip
-            id={`priority-${id}`}
-            name="atencionPrioritaria"
-            value={id}
-            label={name}
-          />
-        ))}
-      </div>
+      <div id="priority-options" class="flex flex-wrap gap-3"></div>
     </fieldset>
 
     <fieldset class="border-t border-dashed border-slate-200 pt-4">
       <legend class={LEGEND_CLASS}>Gestión de riesgo</legend>
-      <div class="flex flex-wrap gap-2">
-        {risk?.data.map(({ id, name }: { id: string; name: string }) => (
-          <CheckChip
-            id={`risk-${id}`}
-            name="gestionRiesgo"
-            value={id}
-            label={name}
-            shape="full"
-          />
-        ))}
-      </div>
+      <div id="risk-options" class="flex flex-wrap gap-2"></div>
     </fieldset>
 
   </fieldset>

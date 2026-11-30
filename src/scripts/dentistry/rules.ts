@@ -33,13 +33,16 @@ export function getTreatmentsToClear(state: FormState): Activity[] {
   if (!isAmbientation(state)) return [];
 
   return state.activities.filter(
-    (a) => a.selected && TREATMENT_CATEGORIES.includes(a.categoryId),
+    (a) =>
+      a.selected &&
+      a.id !== AMBIENTATION_ID &&
+      TREATMENT_CATEGORIES.includes(a.categoryId),
   );
 }
 
 const MESSAGES: Record<Violation['code'], string> = {
   PROVISIONAL_NEEDS_REFERRAL:
-    'Atención prioritaria: debes seleccionar al menos una remisión (cirugía, endodoncia u odontopediatría).',
+    'Debes seleccionar al menos una remisión (cirugía, endodoncia u odontopediatría).',
   AMBIENTATION_NEEDS_REFERRAL:
     'Ambientación a la consulta: debes seleccionar al menos una remisión.',
   AMBIENTATION_BLOCKS_TREATMENTS:

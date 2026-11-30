@@ -27,6 +27,7 @@ export const TREATMENT_CATEGORIES: string[] = [
   'promotion-prevention',
   'oral-surgery',
   'completed-endodontics',
+  'procedures'
 ];
 
 // Campos obligatorios
