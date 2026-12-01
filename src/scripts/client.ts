@@ -25,7 +25,7 @@ export interface Catalogs {
   'risk-management': CatalogActivity[];
 }
 
-const API_URL = 'http://10.91.15.250:8000/api/catalogs/';
+const API_URL = '/api/catalogs/';
 
 export async function getCatalogs(): Promise<Catalogs> {
   const response = await fetch(API_URL);
@@ -57,7 +57,7 @@ export interface Session {
 
 export async function getSession(): Promise<Session> {
   const response = await fetch(
-    'http://10.91.15.250:8000/api/accounts/me',
+    '/api/accounts/me',
     {
       credentials: 'include',
     },

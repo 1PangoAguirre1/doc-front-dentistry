@@ -18,7 +18,7 @@ import {
   validate,
 } from './validation';
 
-const API_URL = 'http://10.91.15.250:8000/api/records/';
+const API_URL = '/api/records/';
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

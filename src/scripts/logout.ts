@@ -1,5 +1,5 @@
 
-const API_URL = 'http://10.91.15.250:8000/api/accounts/logout';
+const API_URL = '/api/accounts/logout';
 
 const logoutButton = document.querySelector('#logout');
 
