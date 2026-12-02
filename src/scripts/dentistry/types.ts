@@ -12,13 +12,11 @@ export interface Activity {
 
 export interface FormState {
   typeId: string;
-  provisional: boolean;
   activities: Activity[];
 }
 
 export interface Violation {
   code:
-    | 'PROVISIONAL_NEEDS_REFERRAL'
     | 'AMBIENTATION_NEEDS_REFERRAL'
     | 'AMBIENTATION_BLOCKS_TREATMENTS';
   message: string;

@@ -9,7 +9,6 @@ function hasPrioritySelected(): boolean {
 export function readState(): FormState {
   return {
     typeId: typeSelect.value,
-    provisional: hasPrioritySelected(),
     activities: readActivities(),
   };
 }

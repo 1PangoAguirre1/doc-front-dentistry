@@ -41,8 +41,6 @@ export function getTreatmentsToClear(state: FormState): Activity[] {
 }
 
 const MESSAGES: Record<Violation['code'], string> = {
-  PROVISIONAL_NEEDS_REFERRAL:
-    'Debes seleccionar al menos una remisión (cirugía, endodoncia u odontopediatría).',
   AMBIENTATION_NEEDS_REFERRAL:
     'Ambientación a la consulta: debes seleccionar al menos una remisión.',
   AMBIENTATION_BLOCKS_TREATMENTS:
@@ -57,7 +55,6 @@ export function getViolations(state: FormState): Violation[] {
   const referral = hasReferral(state);
   const ambientation = isAmbientation(state);
 
-  if (state.provisional && !referral) codes.push('PROVISIONAL_NEEDS_REFERRAL');
   if (ambientation && !referral) codes.push('AMBIENTATION_NEEDS_REFERRAL');
   if (getTreatmentsToClear(state).length > 0) {
     codes.push('AMBIENTATION_BLOCKS_TREATMENTS');
