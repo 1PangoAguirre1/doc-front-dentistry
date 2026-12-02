@@ -1,11 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
 import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
 export default defineConfig({
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+    server: {
+      proxy: import.meta.env.DEV
+        ? {
+            '/api': {
+              target: 'http://127.0.0.1:8000',
+              changeOrigin: true,
+              secure: false,
+            },
+          }
+        : undefined,
+    },
+  },
 });
