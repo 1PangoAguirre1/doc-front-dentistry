@@ -1,0 +1,18 @@
+
+name: Deploy RIPS
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: rips-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Deploy application
+        run: /home/rips/deploy.sh
