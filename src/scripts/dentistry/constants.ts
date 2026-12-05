@@ -14,7 +14,7 @@ export const CATEGORY_NAMES: Record<string, string> = Object.fromEntries(
 );
 
 // Tipos de consulta
-export const EFFECTIVE_TYPES = new Set(['1', '2', '3', '4']);
+export const EFFECTIVE_TYPES = new Set(['1', '2', '3', '4', '7]);
 export const PRIORITY_TYPES = new Set(['3', '4']);
 
 // Actividades especiales
