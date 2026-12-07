@@ -1,22 +1,16 @@
+import { logout } from "../lib/api/services/session";
 
-const API_URL = '/api/accounts/logout';
+const logoutButton = document.querySelector<HTMLButtonElement>("#logout");
 
-const logoutButton = document.querySelector('#logout');
+logoutButton?.addEventListener("click", async () => {
+  logoutButton.disabled = true;
 
-logoutButton?.addEventListener('click', async () => {
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      credentials: 'include',
-    });
-
-    if (!response.ok) {
-      throw new Error('No se pudo cerrar la sesión.');
-    }
-
-    window.location.replace('/login');
+    await logout();
+    window.location.replace("/login");
   } catch (error) {
-    console.error('Error al cerrar sesión:', error);
+    console.error("Error al cerrar sesión:", error);
+    logoutButton.disabled = false;
   }
 });
 

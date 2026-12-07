@@ -1,6 +1,6 @@
 
 import { CATEGORIES } from './constants';
-import type { Catalogs, CatalogActivity } from '../client';
+import type { Catalogs, CatalogActivity } from '../../lib/api/types/catalog';
 
 const CHECK_CHIP_CLASS =
   'inline-flex cursor-pointer items-center gap-2 border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800';
