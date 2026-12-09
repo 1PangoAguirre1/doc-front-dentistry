@@ -1,5 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const formattedDate = new Date().toLocaleDateString('es-CO', {
+  timeZone: 'America/Bogota',
+  day: '2-digit',
+  month: '2-digit',
+  year: '2-digit',
+});
 ---
 
 <Layout>
@@ -13,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
         </span>
 
         <span>
-          Fecha: <b id="date" class="text-slate-800">{new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: '2-digit' })}</b>
+          Fecha: <b id="date" class="text-slate-800">{formattedDate}</b>
         </span>
 
         <div class="flex items-center gap-2">
@@ -64,91 +71,4 @@ import Layout from '../layouts/Layout.astro';
   </main>
 </Layout>
 
-<script>
-  import '../scripts/logout';
-  import { getDashboardPersonal } from '../lib/api/services/dashboard';
-
-  const statusEl = document.querySelector<HTMLSpanElement>('#status');
-  const bodyEl = document.querySelector<HTMLTableSectionElement>('#records-body');
-  const professionalEl = document.querySelector<HTMLElement>('#professional');
-
-  function formatDate(value?: string): string {
-    if (!value) return '';
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return value;
-    return parsed.toLocaleString('es-CO', {
-      timeZone: 'America/Bogota',
-      day: '2-digit',
-      month: '2-digit',
-      year: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
-
-  function renderEmptyRow(message: string) {
-    if (!bodyEl) return;
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = 3;
-    td.className = 'px-4 py-6 text-center text-slate-500';
-    td.textContent = message;
-    tr.appendChild(td);
-    bodyEl.replaceChildren(tr);
-  }
-
-  async function loadDashboard() {
-    if (!statusEl || !bodyEl) return;
-
-    try {
-      const data = await getDashboardPersonal()
-
-      if (professionalEl) {
-        professionalEl.textContent = data.dentist?.name ?? 'Sin nombre';
-      }
-
-      const patients = Array.isArray(data.patients) ? [...data.patients] : [];
-
-      patients.sort((a, b) => {
-        const timeA = new Date(a.date ?? 0).getTime();
-        const timeB = new Date(b.date ?? 0).getTime();
-        return timeB - timeA;
-      });
-
-      statusEl.textContent = `${patients.length} registro(s)`;
-
-      if (patients.length === 0) {
-        renderEmptyRow('Sin registros');
-        return;
-      }
-
-      const rows = patients.map((item) => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50';
-
-        const tdDate = document.createElement('td');
-        tdDate.className = 'whitespace-nowrap px-4 py-2.5 text-slate-600';
-        tdDate.textContent = formatDate(item.date);
-
-        const tdName = document.createElement('td');
-        tdName.className = 'px-4 py-2.5 font-medium text-slate-800';
-        tdName.textContent = item.name ?? '';
-
-        const tdId = document.createElement('td');
-        tdId.className = 'whitespace-nowrap px-4 py-2.5 text-slate-600';
-        tdId.textContent = item.identificationNumber ?? '';
-
-        tr.append(tdDate, tdName, tdId);
-        return tr;
-      });
-
-      bodyEl.replaceChildren(...rows);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Error al cargar';
-      statusEl.textContent = 'Error';
-      renderEmptyRow(message);
-    }
-  }
-
-  loadDashboard();
-</script>
+<script src="../scripts/dashboard_personal/dashboard_personal.ts"></script>

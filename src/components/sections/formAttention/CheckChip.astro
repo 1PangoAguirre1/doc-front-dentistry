@@ -1,23 +1,48 @@
 ---
-interface Props {
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'id' | 'name' | 'value'> {
   id: string;
   name: string;
   value: string;
   label: string;
   shape?: 'lg' | 'full';
+  checked?: boolean;
 }
 
-const { id, name, value, label, shape = 'lg' } = Astro.props;
+const {
+  id,
+  name,
+  value,
+  label,
+  shape = 'lg',
+  checked = false,
+  class: inputClass,
+  ...rest
+} = Astro.props;
 
 const shapeClass = shape === 'full' ? 'rounded-full py-1.5' : 'rounded-lg py-2';
 ---
 
 <label
+  for={id}
   class:list={[
-    'inline-flex cursor-pointer items-center gap-2 border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:border-sky-400 hover:bg-sky-50 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800',
+    'inline-flex cursor-pointer items-center gap-2 border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition',
+    'hover:border-sky-400 hover:bg-sky-50',
+    'has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800',
+    'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky-500 has-[:focus-visible]:ring-offset-1',
+    'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:disabled]:hover:border-slate-200 has-[:disabled]:hover:bg-slate-50',
     shapeClass,
   ]}
 >
-  <input type="checkbox" {id} {name} {value} class="accent-teal-600" />
-  {label}
+  <input
+    type="checkbox"
+    {id}
+    {name}
+    {value}
+    checked={checked}
+    class:list={['accent-teal-600 disabled:cursor-not-allowed', inputClass]}
+    {...rest}
+  />
+  <span>{label}</span>
 </label>

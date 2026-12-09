@@ -4,14 +4,36 @@ import { ERROR_CLASS, LABEL_CLASS } from './ui';
 interface Props {
   id: string;
   label: string;
+  required?: boolean;
+  errorText?: string;
   class?: string;
 }
 
-const { id, label, class: className } = Astro.props;
+const {
+  id,
+  label,
+  required = false,
+  errorText = '',
+  class: className,
+} = Astro.props;
+
+const errorId = `${id}-error`;
 ---
 
-<div class={className}>
-  <label for={id} class={LABEL_CLASS}>{label}</label>
+<div class:list={[className]}>
+  <label for={id} class={LABEL_CLASS}>
+    {label}
+    {required && <span class="ml-0.5 text-red-600" aria-hidden="true">*</span>}
+  </label>
+
   <slot />
-  <p id={`error-${id}`} class={ERROR_CLASS}></p>
+
+  <p
+    id={errorId}
+    role="alert"
+    aria-live="polite"
+    class:list={[ERROR_CLASS, !errorText && 'hidden']}
+  >
+    {errorText}
+  </p>
 </div>
