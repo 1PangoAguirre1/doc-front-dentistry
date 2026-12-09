@@ -49,10 +49,14 @@ export async function apiRequest<T>(
   });
 
   if (!response.ok) {
-    const body = await response.text().catch(() => '');
-    throw new Error(
-      `HTTP ${response.status} en ${endpoint}${body ? `: ${body}` : ''}`
-    );
+    const body = await response.json().catch(() => null);
+
+    const message =
+      body && typeof body.message === 'string'
+        ? body.message
+        : 'Ocurrió un error al procesar la solicitud.';
+
+    throw new Error(message);
   }
 
   if (response.status === 204) {
