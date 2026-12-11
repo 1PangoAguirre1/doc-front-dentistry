@@ -2,6 +2,7 @@ import { SELECTORS } from './selectors';
 
 export interface FormDom {
   form: HTMLFormElement;
+  manualDatetime: HTMLInputElement | null;
   typeSelect: HTMLSelectElement;
   identification: HTMLInputElement;
   patientName: HTMLInputElement;
@@ -26,10 +27,15 @@ function required<T extends Element>(selector: string): T {
   return element;
 }
 
+function optional<T extends Element>(selector: string): T | null {
+  return document.querySelector<T>(selector);
+}
+
 /** Se llama desde el bootstrap, nunca al importar el módulo. */
 export function resolveDom(): FormDom {
   return {
     form: required<HTMLFormElement>(SELECTORS.form),
+    manualDatetime: optional<HTMLInputElement>(SELECTORS.manualDatetime),
     typeSelect: required<HTMLSelectElement>(SELECTORS.typeSelect),
     identification: required<HTMLInputElement>(SELECTORS.identification),
     patientName: required<HTMLInputElement>(SELECTORS.patientName),

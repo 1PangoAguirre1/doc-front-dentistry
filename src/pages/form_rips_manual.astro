@@ -1,0 +1,45 @@
+---
+import Header from '../components/Header.astro';
+import AttentionData from '../components/sections/AttentionData.astro';
+import Procedures from '../components/sections/Procedures.astro';
+import FormFooter from '../components/sections/FormFooter.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+        <Header
+        title="Registro Odontología"
+        secondaryHref="/form_rips"
+        secondaryLabel="Hoy"
+        class="mb-4"
+      />
+
+
+
+      <form id="record-form" class="space-y-4">
+        <div class="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+          <label for="manual-datetime" class="font-medium text-slate-700">
+            Fecha y hora:
+          </label>
+          <input
+            id="manual-datetime"
+            name="manualDatetime"
+            type="datetime-local"
+            required
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm tabular-nums text-slate-800 focus:border-slate-400 focus:outline-none"
+          />
+        </div>
+
+        <AttentionData />
+        <Procedures />
+        <FormFooter />
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/form/init';
+</script>

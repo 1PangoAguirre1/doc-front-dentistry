@@ -3,6 +3,7 @@ import type { FieldKey } from '../domain/types';
 /** Único lugar que conoce los ids/selectores de los .astro. */
 export const SELECTORS = {
   form: '#record-form',
+  manualDatetime: '#manual-datetime',
   typeSelect: '#tipo',
   identification: '#cc',
   patientName: '#nombre',

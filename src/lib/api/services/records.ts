@@ -1,4 +1,8 @@
-import type { RecordPayload } from '../types/records';
+import type { RecordPayload as BaseRecordPayload } from '../types/records';
+
+export type RecordPayload = BaseRecordPayload & {
+  manualDatetime?: string;
+};
 
 const RECORDS_URL = '/api/records/';
 

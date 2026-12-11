@@ -36,6 +36,9 @@ async function bootstrap(): Promise<void> {
       createFormView(dom),
       buildDiagnosisIndex(catalogs.cie10),
       createRecord,
+      dom.manualDatetime
+        ? { getManualDatetime: () => dom.manualDatetime?.value ?? null }
+        : undefined,
     );
 
     bindFormEvents(dom, controller);

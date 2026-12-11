@@ -15,6 +15,10 @@ import type { FormState } from '../domain/types';
 import { validate } from '../domain/validation';
 import type { FormView, SubmitRecord } from './ports';
 
+export interface FormControllerOptions {
+  getManualDatetime?: () => string | null;
+}
+
 const formatBullets = (messages: readonly string[]): string =>
   messages.map((message) => `• ${message}`).join(' ');
 
@@ -40,6 +44,7 @@ export class FormController {
   private readonly view: FormView;
   private readonly diagnoses: DiagnosisIndex;
   private readonly submitRecord: SubmitRecord;
+  private readonly getManualDatetime?: () => string | null;
 
   private notice = '';
   private submitting = false;
@@ -48,10 +53,12 @@ export class FormController {
     view: FormView,
     diagnoses: DiagnosisIndex,
     submitRecord: SubmitRecord,
+    options?: FormControllerOptions,
   ) {
     this.view = view;
     this.diagnoses = diagnoses;
     this.submitRecord = submitRecord;
+    this.getManualDatetime = options?.getManualDatetime;
   }
 
   start(): void {
@@ -95,12 +102,18 @@ export class FormController {
       return;
     }
 
+    const manualDatetime = this.getManualDatetime?.()?.trim() || undefined;
+    const payload = {
+      ...buildPayload(state, this.diagnoses),
+      ...(manualDatetime ? { manualDatetime } : {}),
+    };
+
     this.view.showMessage(MESSAGES.validationOk, 'success');
     this.submitting = true;
     this.view.setSubmitting(true);
 
     try {
-      await this.submitRecord(buildPayload(state, this.diagnoses));
+      await this.submitRecord(payload);
       this.view.showMessage(MESSAGES.saved, 'success');
       this.view.resetInputs();
       this.notice = '';
