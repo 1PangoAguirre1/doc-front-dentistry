@@ -3,6 +3,7 @@ interface Props {
   title: string;
   branchText?: string;
   professionalText?: string;
+  dateText?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
   class?: string;
@@ -12,6 +13,7 @@ const {
   title,
   branchText = '—',
   professionalText = '—',
+  dateText = '--/--/--',
   secondaryHref,
   secondaryLabel,
   class: className = '',
@@ -55,7 +57,7 @@ const {
         id="date"
         class="inline-block w-[4.5rem] text-right font-semibold tabular-nums text-slate-800"
       >
-        --/--/--
+        {dateText}
       </b>
     </span>
 

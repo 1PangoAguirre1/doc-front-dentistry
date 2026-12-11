@@ -1,4 +1,6 @@
+
 export interface DashboardPatientItem {
+  id: number;
   date?: string;
   name?: string;
   identificationNumber?: string;

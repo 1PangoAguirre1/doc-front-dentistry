@@ -1,12 +1,14 @@
 import type { ApiDentist, Dentist } from "./people";
 
 export interface ApiDashboardPatient {
+  id: number;
   date: string;
   patient__name: string;
   patient__identification_number: string;
 }
 
 export interface DashboardPatient {
+  id: number;
   date: string;
   name: string;
   identificationNumber: string;

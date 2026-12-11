@@ -1,0 +1,109 @@
+---
+export const prerender = false;
+
+import Header from '../../components/Header.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const { id } = Astro.params;
+---
+
+<Layout>
+  <main
+    data-record-id={id ?? ''}
+    class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6"
+  >
+    <div class="mx-auto max-w-5xl space-y-4">
+      <Header
+        title="Detalle del RIPS"
+        secondaryHref="/dashboard_personal"
+        secondaryLabel="Volver"
+      />
+
+      <div
+        id="record-status"
+        class="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500"
+      >
+        Cargando registro...
+      </div>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="mb-4 text-base font-semibold">Información general</h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <p class="text-xs text-slate-500">Fecha y hora</p>
+            <p id="record-date" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Paciente</p>
+            <p id="patient-name" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Identificación</p>
+            <p id="patient-identification" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Odontólogo/a</p>
+            <p id="dentist-name" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Sede</p>
+            <p id="branch-name" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Tipo de consulta</p>
+            <p id="consultation-type" class="mt-1 font-medium">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="mb-4 text-base font-semibold">Información clínica</h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <p class="text-xs text-slate-500">Diagnóstico</p>
+            <p id="diagnosis" class="mt-1 font-medium">—</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Paciente controlado</p>
+            <p id="controlled-patient" class="mt-1 font-medium">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="mb-4 text-base font-semibold">Actividades registradas</h2>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+            <thead class="bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+              <tr>
+                <th class="px-4 py-3">Categoría</th>
+                <th class="px-4 py-3">Actividad</th>
+                <th class="px-4 py-3">Detalle</th>
+                <th class="px-4 py-3 text-center">Cantidad</th>
+              </tr>
+            </thead>
+
+            <tbody id="activities-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="4" class="px-4 py-6 text-center text-slate-500">
+                  Cargando actividades...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script src="../../scripts/record_detail/record_detail.ts"></script>
