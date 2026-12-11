@@ -1,9 +1,9 @@
 import '../logout';
+import { renderHeaderDate } from '../shared/date';
 import { getDashboardPersonal } from '../../lib/api/services/dashboard';
 import { type DashboardPatientItem } from './types';
 import { getDashboardElements } from './elements';
 import { buildPatientRow, renderStatusRow } from './dom';
-
 
 function parseTimestamp(value?: string): number {
   if (!value) return 0;
@@ -11,8 +11,35 @@ function parseTimestamp(value?: string): number {
   return Number.isNaN(time) ? 0 : time;
 }
 
+function formatMetric(value: number | undefined, decimals = 2): string {
+  const safeValue = typeof value === 'number' && Number.isFinite(value) ? value : 0;
+  return safeValue.toFixed(decimals);
+}
+
+function renderMetrics(metrics?: {
+  queriesPerHour?: number;
+  cupsPerHour?: number;
+  pypPerCups?: number;
+  cupsPerQueries?: number;
+  expectedHours?: number;
+  standardHour?: number;
+}): void {
+  const setText = (id: string, text: string) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+
+  setText('metric-queries-per-hour', formatMetric(metrics?.queriesPerHour));
+  setText('metric-cups-per-hour', formatMetric(metrics?.cupsPerHour));
+  setText('metric-pyp-per-cups', formatMetric(metrics?.pypPerCups));
+  setText('metric-cups-per-queries', formatMetric(metrics?.cupsPerQueries));
+  setText('metric-expected-hours', `${formatMetric(metrics?.expectedHours)} h`);
+  setText('metric-standard-hour', formatMetric(metrics?.standardHour));
+}
 
 export async function initDashboardPersonal(): Promise<void> {
+  renderHeaderDate();
+
   const elements = getDashboardElements();
   if (!elements) return;
 
@@ -25,6 +52,8 @@ export async function initDashboardPersonal(): Promise<void> {
     if (elements.professional) {
       elements.professional.textContent = data?.dentist?.name ?? 'Sin nombre';
     }
+
+    renderMetrics(data?.metrics);
 
     const patients: DashboardPatientItem[] = Array.isArray(data?.patients)
       ? [...data.patients]
@@ -45,6 +74,7 @@ export async function initDashboardPersonal(): Promise<void> {
     const message =
       error instanceof Error ? error.message : 'Error al cargar los registros.';
     elements.status.textContent = 'Error';
+    renderMetrics();
     renderStatusRow(elements.body, message, true);
   }
 }

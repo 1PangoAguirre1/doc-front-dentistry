@@ -1,39 +1,48 @@
 import '../logout';
+import { renderHeaderDate } from '../shared/date';
 
 import { getCatalogs } from '../../lib/api/services/catalog';
+import { createRecord } from '../../lib/api/services/records';
 import { getSession } from '../../lib/api/services/session';
-import { renderCatalogs } from './dom-and-catalogs';
+import { FormController } from './application/form-controller';
+import { buildDiagnosisIndex } from './domain/diagnosis';
+import { MESSAGES } from './messages';
+import { renderCatalogs } from './presentation/catalog-renderer';
+import { resolveDom } from './presentation/dom';
+import { bindFormEvents } from './presentation/events';
+import { createFormView } from './presentation/form-view';
+import { renderSession } from './presentation/header';
+import { SELECTORS } from './presentation/selectors';
 
-async function initForm(): Promise<void> {
+function reportInitError(error: unknown): void {
+  console.error('Error al inicializar el formulario:', error);
+
+  const message = document.querySelector(SELECTORS.message);
+  if (message) message.textContent = MESSAGES.initFailed;
+}
+
+/** Composition root: único lugar donde se cablean las capas. */
+async function bootstrap(): Promise<void> {
   try {
-    const [catalogs, session] = await Promise.all([
-      getCatalogs(),
-      getSession(),
-    ]);
+    renderHeaderDate();
 
-    renderCatalogs(catalogs);
+    const dom = resolveDom();
+    const [catalogs, session] = await Promise.all([getCatalogs(), getSession()]);
 
-    const professional = document.querySelector('#professional');
-    const branch = document.querySelector('#branch');
+    renderCatalogs(dom, catalogs);
+    renderSession(session);
 
-    if (professional) {
-      professional.textContent = session.dentist.name;
-    }
+    const controller = new FormController(
+      createFormView(dom),
+      buildDiagnosisIndex(catalogs.cie10),
+      createRecord,
+    );
 
-    if (branch) {
-      branch.textContent = session.branch.name;
-    }
-
-    await import('./main');
+    bindFormEvents(dom, controller);
+    controller.start();
   } catch (error) {
-    console.error('Error al inicializar el formulario:', error);
-
-    const message = document.querySelector('#msg');
-
-    if (message) {
-      message.textContent = 'No se pudieron cargar los datos. Intenta nuevamente.';
-    }
+    reportInitError(error);
   }
 }
 
-void initForm();
+void bootstrap();
