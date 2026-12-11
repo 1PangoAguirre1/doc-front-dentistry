@@ -50,9 +50,8 @@ export function buildPatientRow(
     `Ver detalle del RIPS de ${item.name ?? 'paciente'}`,
   );
 
-  const navigateToDetail = () => {
-    window.location.assign(`/rips/${item.id}`);
-  };
+  const navigateToDetail = () =>
+    window.location.assign(`/rips?id=${item.id}`);
 
   tr.addEventListener('click', navigateToDetail);
 

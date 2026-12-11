@@ -135,20 +135,21 @@ function renderRecord(record: RecordDetail): void {
 }
 
 async function initRecordDetail(): Promise<void> {
-  const container = document.querySelector<HTMLElement>(
-    '[data-record-id]',
-  );
+    const container = document.querySelector<HTMLElement>(
+        '[data-record-id]',
+    );
 
-  const status = document.getElementById('record-status');
+    const status = document.getElementById('record-status');
 
-  if (!container || !status) return;
+    if (!container || !status) return;
 
-  const recordId = Number(container.dataset.recordId);
+    const params = new URLSearchParams(window.location.search);
+    const recordId = Number(params.get('id'));
 
-  if (!Number.isInteger(recordId) || recordId <= 0) {
-    status.textContent = 'Identificador de RIPS inválido.';
-    return;
-  }
+    if (!Number.isInteger(recordId) || recordId <= 0) {
+        status.textContent = 'Identificador de RIPS inválido.';
+        return;
+    }
 
   try {
     const record = await getRecordDetail(recordId);

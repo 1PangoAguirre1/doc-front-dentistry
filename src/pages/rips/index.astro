@@ -1,15 +1,11 @@
 ---
-export const prerender = false;
-
 import Header from '../../components/Header.astro';
 import Layout from '../../layouts/Layout.astro';
-
-const { id } = Astro.params;
 ---
 
 <Layout>
   <main
-    data-record-id={id ?? ''}
+    data-record-id=""
     class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6"
   >
     <div class="mx-auto max-w-5xl space-y-4">
