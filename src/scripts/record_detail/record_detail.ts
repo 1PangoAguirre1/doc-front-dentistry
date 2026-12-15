@@ -1,6 +1,7 @@
 
-import { getRecordDetail } from '../../lib/api/services/record';
-import type { RecordDetail } from '../../lib/api/types/record';
+import { getRecordDetail } from '../../lib/api/services/record_detail';
+import { deleteRecord } from '../../lib/api/services/records';
+import type { RecordDetail } from '../../lib/api/types/record_detail';
 
 const CATEGORY_LABELS: Record<string, string> = {
   care_priority: 'Prioridad de atención',
@@ -159,6 +160,29 @@ async function initRecordDetail(): Promise<void> {
     status.textContent = `RIPS #${record.id}`;
     status.className =
       'rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600';
+
+    const deleteBtn = document.getElementById('delete-record-btn',) as HTMLButtonElement | null;
+
+    container.dataset.recordId = String(record.id);
+    renderRecord(record);
+
+    status.textContent = `RIPS #${record.id}`;
+    status.className =
+      'flex min-h-8 items-center text-sm font-medium text-slate-700';
+
+    if (deleteBtn) {
+      deleteBtn.disabled = false;
+      deleteBtn.addEventListener("click", async () => {
+        try {
+          const deleteRips = {recordId: record.id}
+          await deleteRecord(deleteRips)
+          window.location.assign("../dashboard_personal");
+        } catch (error) {
+          console.error("Error al llamar a la API:", error);
+        }
+      })
+    }
+
   } catch (error) {
     const message =
       error instanceof Error
@@ -167,7 +191,8 @@ async function initRecordDetail(): Promise<void> {
 
     status.textContent = message;
     status.className =
-      'rounded-lg border border-red-200 bg-white p-4 text-sm text-red-600';
+      'flex min-h-8 items-center text-sm text-red-600';
+
   }
 }
 

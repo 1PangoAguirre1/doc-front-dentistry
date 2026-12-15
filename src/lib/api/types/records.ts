@@ -1,4 +1,4 @@
-export interface RecordPayload {
+export interface CreateRecordPayload {
   patient: { identification: string; name: string };
   attention: {
     consultationTypeId: number;
@@ -13,4 +13,8 @@ export interface RecordPayload {
     name: string;
     value: number | boolean | string;
   }[];
+}
+
+export interface DeleteRecordPayload {
+  recordId: number
 }

@@ -5,7 +5,7 @@ import type { ApiDentist, Dentist } from "../../types/people";
 import type {
   ApiRecordDetail,
   RecordDetail,
-} from "../../types/record";
+} from "../../types/record_detail";
 
 export function toBranch(raw: ApiBranch): Branch {
   return {

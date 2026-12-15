@@ -1,5 +1,5 @@
 import { apiRequest } from "../client";
-import type { ApiRecordDetail, RecordDetail } from "../types/record";
+import type { ApiRecordDetail, RecordDetail } from "../types/record_detail";
 import { toRecordDetail } from "./utils/mapper";
 
 export async function getRecordDetail(
