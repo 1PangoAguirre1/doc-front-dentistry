@@ -37,17 +37,15 @@ function renderMetrics(metrics?: {
   setText('metric-standard-hour', formatMetric(metrics?.standardHour));
 }
 
-export async function initDashboardPersonal(): Promise<void> {
-  renderHeaderDate();
-
-  const elements = getDashboardElements();
-  if (!elements) return;
-
+async function loadDashboard(
+  elements: NonNullable<ReturnType<typeof getDashboardElements>>,
+  options: { startDate?: string; endDate?: string } = {},
+): Promise<void> {
   elements.status.textContent = 'Cargando...';
   renderStatusRow(elements.body, 'Cargando registros...');
 
   try {
-    const data = await getDashboardPersonal();
+    const data = await getDashboardPersonal(options);
 
     if (elements.professional) {
       elements.professional.textContent = data?.dentist?.name ?? 'Sin nombre';
@@ -78,5 +76,33 @@ export async function initDashboardPersonal(): Promise<void> {
     renderStatusRow(elements.body, message, true);
   }
 }
+
+export async function initDashboardPersonal(): Promise<void> {
+  renderHeaderDate();
+
+  const elements = getDashboardElements();
+  if (!elements) return;
+
+  const form = document.getElementById('date-range-form') as HTMLFormElement | null;
+  const startInput = document.getElementById('start-date') as HTMLInputElement | null;
+  const endInput = document.getElementById('end-date') as HTMLInputElement | null;
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const startDate = startInput?.value || undefined;
+    const endDate = endInput?.value || undefined;
+
+    if (startDate && endDate && endDate < startDate) {
+      elements.status.textContent = 'La fecha fin no puede ser menor que la de inicio';
+      return;
+    }
+
+    void loadDashboard(elements, { startDate, endDate });
+  });
+
+  await loadDashboard(elements);
+}
+
 
 void initDashboardPersonal();

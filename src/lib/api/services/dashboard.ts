@@ -12,6 +12,8 @@ export async function getDashboardPersonal(
       ...(options.search !== undefined && { q: options.search }),
       ...(options.page !== undefined && { page: options.page }),
       ...(options.limit !== undefined && { limit: options.limit }),
+      ...(options.startDate && { start_date: options.startDate }),
+      ...(options.endDate && { end_date: options.endDate }),
     },
   });
 

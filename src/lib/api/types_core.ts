@@ -6,4 +6,6 @@ export interface GetDashboardPersonalOptions {
     page?: number;
     limit?: number;
     search?: string | number;
+    startDate?: string;
+    endDate?: string;
 }
