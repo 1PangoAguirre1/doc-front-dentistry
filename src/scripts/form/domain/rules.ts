@@ -88,11 +88,6 @@ interface Rule {
 
 const RULES: readonly Rule[] = [
   {
-    code: 'AMBIENTATION_NEEDS_REFERRAL',
-    message: MESSAGES.ambientationNeedsReferral,
-    isViolated: (state) => isAmbientation(state) && !hasReferral(state),
-  },
-  {
     code: 'AMBIENTATION_BLOCKS_TREATMENTS',
     message: MESSAGES.ambientationBlocksTreatments,
     isViolated: (state) => conflictingTreatments(state).length > 0,
