@@ -1,19 +1,32 @@
 export interface LoginInput {
   identificationNumber: string;
   password: string;
-  branchId: number;
+  branchId?: number;
 }
 
 export interface ApiLoginPayload {
   identification_number: string;
   password: string;
-  branch_id: number;
+  branch_id?: number;
 }
 
-export interface LoginResponse {
-  message?: string;
+export interface DentistLoginResponse {
+  role: 'dentist';
   dentist: {
-    id?: number;
+    id: number;
+    name: string;
+    identificationNumber: string;
+  };
+}
+
+export interface AuditorLoginResponse {
+  role: 'auditor';
+  auditor: {
+    id: number;
     name: string;
   };
 }
+
+export type LoginResponse =
+  | DentistLoginResponse
+  | AuditorLoginResponse;

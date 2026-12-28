@@ -1,6 +1,10 @@
-import type { LoginElements, MessageType } from "./types";
+import type { LoginElements, MessageType } from './types';
 
-export function setMessage(el: HTMLParagraphElement, text: string, type: MessageType = 'neutral'): void {
+export function setMessage(
+  el: HTMLParagraphElement,
+  text: string,
+  type: MessageType = 'neutral',
+): void {
   el.textContent = text;
   el.classList.remove('text-red-600', 'text-green-700', 'text-slate-600');
 
@@ -15,15 +19,20 @@ export function setMessage(el: HTMLParagraphElement, text: string, type: Message
 
 export function setPlaceholder(select: HTMLSelectElement, label: string): void {
   select.innerHTML = '';
+
   const option = document.createElement('option');
   option.value = '';
   option.textContent = label;
   option.selected = true;
   option.disabled = true;
+
   select.appendChild(option);
 }
 
-export function setSubmittingState(elements: LoginElements, submitting: boolean): void {
+export function setSubmittingState(
+  elements: LoginElements,
+  submitting: boolean,
+): void {
   elements.submitButton.disabled = submitting;
   elements.submitButton.textContent = submitting ? 'Validando...' : 'Iniciar sesión';
   elements.identification.disabled = submitting;

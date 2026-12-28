@@ -7,8 +7,11 @@ export interface DashboardPatientItem {
 }
 
 export interface DashboardElements {
-  status: HTMLSpanElement;
+  status: HTMLElement;
   body: HTMLTableSectionElement;
+  form: HTMLFormElement;
+  startDate: HTMLInputElement;
+  endDate: HTMLInputElement;
   professional: HTMLElement | null;
 }
 

@@ -1,55 +1,83 @@
+
 ---
 import '../styles/global.css';
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>RIPS</title>
-	</head>
-	<body>
-		<div>
-			<slot />
-		</div>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>RIPS</title>
+  </head>
+  <body>
+    <div>
+      <slot />
+    </div>
+  </body>
 </html>
 
 <style>
-	@reference "tailwindcss";
-		html {
-			font-family: system-ui, sans-serif;
-			background-color: #f5f5f5;
-			color: #333;
-		}
+  @reference "tailwindcss";
 
-		body {
-			margin: 0;
-		}
+  html {
+    font-family: system-ui, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+  }
+
+  body {
+    margin: 0;
+  }
 </style>
 
 <script>
-  const isLoginPage = window.location.pathname.replace(/\/+$/, '') === '/login';
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isLoginPage = currentPath === '/login';
 
-  if (!isLoginPage) {
+  async function checkSession(): Promise<void> {
+    if (isLoginPage) return;
+
     try {
-      const response = await fetch(
-        '/api/accounts/me',
-        {
-          credentials: 'include',
-        },
-      );
+      const response = await fetch('/api/accounts/me', {
+        credentials: 'include',
+      });
 
       if (!response.ok) {
         window.location.replace('/login');
+        return;
+      }
+
+      const user = await response.json();
+
+      if (currentPath === '/') {
+        window.location.replace(
+          user.role === 'auditor'
+            ? '/dashboard_group'
+            : '/dashboard_personal'
+        );
+        return;
+      }
+
+      if (
+        user.role === 'auditor' &&
+        (
+          currentPath === '/form_rips' ||
+          currentPath.startsWith('/form_rips/') ||
+          currentPath === '/form_rips_manual' ||
+          currentPath.startsWith('/form_rips_manual/')
+        )
+      ) {
+        window.location.replace('/dashboard_group');
       }
     } catch (error) {
       console.error('Error al verificar la sesión:', error);
-      window.location.replace('/login/');
+      window.location.replace('/login');
     }
   }
+
+  void checkSession();
 </script>

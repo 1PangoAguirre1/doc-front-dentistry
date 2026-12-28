@@ -12,7 +12,9 @@ function parseTimestamp(value?: string): number {
 }
 
 function formatMetric(value: number | undefined, decimals = 2): string {
-  const safeValue = typeof value === 'number' && Number.isFinite(value) ? value : 0;
+  const safeValue =
+    typeof value === 'number' && Number.isFinite(value) ? value : 0;
+
   return safeValue.toFixed(decimals);
 }
 
@@ -34,12 +36,16 @@ function renderMetrics(metrics?: {
   setText('metric-pyp-per-cups', formatMetric(metrics?.pypPerCups));
   setText('metric-cups-per-queries', formatMetric(metrics?.cupsPerQueries));
   setText('metric-expected-hours', `${formatMetric(metrics?.expectedHours)} h`);
-  setText('metric-standard-hour', formatMetric(metrics?.standardHour));
+  setText('metric-standard-hour', `${formatMetric(metrics?.standardHour)} %`);
 }
 
 async function loadDashboard(
   elements: NonNullable<ReturnType<typeof getDashboardElements>>,
-  options: { startDate?: string; endDate?: string } = {},
+  options: {
+    dentistId?: number;
+    startDate?: string;
+    endDate?: string;
+  } = {},
 ): Promise<void> {
   elements.status.textContent = 'Cargando...';
   renderStatusRow(elements.body, 'Cargando registros...');
@@ -71,6 +77,7 @@ async function loadDashboard(
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Error al cargar los registros.';
+
     elements.status.textContent = 'Error';
     renderMetrics();
     renderStatusRow(elements.body, message, true);
@@ -83,26 +90,49 @@ export async function initDashboardPersonal(): Promise<void> {
   const elements = getDashboardElements();
   if (!elements) return;
 
-  const form = document.getElementById('date-range-form') as HTMLFormElement | null;
-  const startInput = document.getElementById('start-date') as HTMLInputElement | null;
-  const endInput = document.getElementById('end-date') as HTMLInputElement | null;
+  const params = new URLSearchParams(window.location.search);
 
-  form?.addEventListener('submit', (event) => {
+  const rawDentistId = params.get('dentist_id');
+  const dentistId =
+    rawDentistId && /^\d+$/.test(rawDentistId)
+      ? Number(rawDentistId)
+      : undefined;
+
+  const initialStartDate = params.get('start_date') || undefined;
+  const initialEndDate = params.get('end_date') || undefined;
+
+  if (initialStartDate) {
+    elements.startDate.value = initialStartDate;
+  }
+
+  if (initialEndDate) {
+    elements.endDate.value = initialEndDate;
+  }
+
+  elements.form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const startDate = startInput?.value || undefined;
-    const endDate = endInput?.value || undefined;
+    const startDate = elements.startDate.value || undefined;
+    const endDate = elements.endDate.value || undefined;
 
     if (startDate && endDate && endDate < startDate) {
-      elements.status.textContent = 'La fecha fin no puede ser menor que la de inicio';
+      elements.status.textContent =
+        'La fecha fin no puede ser menor que la de inicio';
       return;
     }
 
-    void loadDashboard(elements, { startDate, endDate });
+    void loadDashboard(elements, {
+      dentistId,
+      startDate,
+      endDate,
+    });
   });
 
-  await loadDashboard(elements);
+  await loadDashboard(elements, {
+    dentistId,
+    startDate: initialStartDate,
+    endDate: initialEndDate,
+  });
 }
-
 
 void initDashboardPersonal();

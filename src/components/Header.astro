@@ -1,3 +1,4 @@
+
 ---
 interface Props {
   title: string;
@@ -29,7 +30,7 @@ const {
   <div class="flex min-w-0 items-center gap-3">
     <strong class="w-40 shrink-0 truncate font-semibold text-slate-800">{title}</strong>
 
-    <span class="flex items-center gap-1">
+    <span id="branch-info" class="flex items-center gap-1">
       <span class="shrink-0">Sede:</span>
       <b
         id="branch"
@@ -39,7 +40,7 @@ const {
       </b>
     </span>
 
-    <span class="flex items-center gap-1">
+    <span id="professional-info" class="flex items-center gap-1">
       <span class="shrink-0">Prof.:</span>
       <b
         id="professional"
@@ -63,15 +64,17 @@ const {
 
     <nav aria-label="Navegación principal" class="flex shrink-0 items-center gap-1">
       <a
+        id="dashboard-link"
         href="/dashboard_personal"
         class="inline-flex w-[5.25rem] items-center justify-center rounded-md border border-slate-200 px-1.5 py-1 text-center text-xs font-medium text-slate-700 transition hover:bg-slate-50"
       >
         Dashboard
       </a>
 
-      <div class="w-[5.25rem] shrink-0">
+      <div id="secondary-container" class="w-[6.5rem] shrink-0">
         {secondaryHref && secondaryLabel && (
           <a
+            id="secondary-link"
             href={secondaryHref}
             class="inline-flex w-full items-center justify-center truncate rounded-md border border-slate-200 px-1.5 py-1 text-center text-xs font-medium text-slate-700 transition hover:bg-slate-50"
           >
@@ -90,3 +93,64 @@ const {
     </nav>
   </div>
 </header>
+
+<script>
+  interface CurrentUserResponse {
+    role: 'dentist' | 'auditor';
+    dentist?: {
+      name: string;
+    };
+    auditor?: {
+      name: string;
+    };
+  }
+
+  async function configureHeader(): Promise<void> {
+    const dashboardLink = document.querySelector<HTMLAnchorElement>('#dashboard-link');
+    const secondaryContainer = document.querySelector<HTMLElement>('#secondary-container');
+    const branchInfo = document.querySelector<HTMLElement>('#branch-info');
+    const professional = document.querySelector<HTMLElement>('#professional');
+
+    if (!dashboardLink) return;
+
+    try {
+      const response = await fetch('/api/accounts/me', {
+        credentials: 'include',
+      });
+
+      if (!response.ok) return;
+
+      const user: CurrentUserResponse = await response.json();
+
+      if (user.role === 'auditor') {
+        dashboardLink.href = '/dashboard_group';
+
+        const secondaryLink =
+          document.querySelector<HTMLAnchorElement>('#secondary-link');
+
+        if (secondaryLink) {
+          secondaryLink.href = '/dashboard_monthly';
+          secondaryLink.textContent = 'Consolidado';
+        }
+
+        branchInfo?.classList.add('hidden');
+
+        if (professional) {
+          professional.textContent = user.auditor?.name ?? 'Auditor';
+        }
+
+        return;
+      }
+
+      dashboardLink.href = '/dashboard_personal';
+
+      if (professional && user.dentist) {
+        professional.textContent = user.dentist.name;
+      }
+    } catch (error) {
+      console.error('Error al configurar el Header:', error);
+    }
+  }
+
+  void configureHeader();
+</script>

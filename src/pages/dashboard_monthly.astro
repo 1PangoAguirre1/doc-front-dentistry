@@ -1,0 +1,130 @@
+
+---
+import Header from '../components/Header.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-800 sm:px-6">
+    <div class="mx-auto max-w-7xl space-y-4">
+
+      <Header title="Consolidado mensual" />
+
+      <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-base font-semibold text-slate-800">
+              Consolidado mensual
+            </h1>
+            <p class="mt-1 text-xs text-slate-500">
+              Actividades registradas por sede durante el mes seleccionado.
+            </p>
+          </div>
+
+          <a
+            href="/dashboard_group"
+            class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+          >
+            ← Volver a indicadores
+          </a>
+        </div>
+
+        <form id="monthly-form" class="mb-4 flex flex-wrap items-end gap-2">
+
+          <div class="flex flex-col gap-1">
+            <label
+              for="branch-select"
+              class="text-xs font-medium text-slate-600"
+            >
+              Sede
+            </label>
+
+            <select
+              id="branch-select"
+              required
+              class="min-w-36 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700"
+            >
+              <option value="">Cargando sedes...</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label
+              for="month-select"
+              class="text-xs font-medium text-slate-600"
+            >
+              Mes
+            </label>
+
+            <input
+              id="month-select"
+              type="month"
+              required
+              class="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700"
+          >
+            Consultar
+          </button>
+        </form>
+
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-baseline gap-2">
+            <h2 id="report-title" class="text-sm font-semibold text-slate-700">
+              Actividades
+            </h2>
+
+            <span id="monthly-status" class="text-xs text-slate-500">
+              Selecciona un período.
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <table
+            id="monthly-table"
+            class="min-w-full divide-y divide-slate-200 text-left text-xs"
+          >
+            <thead
+            id="monthly-head"
+            class="bg-slate-100 font-semibold uppercase text-slate-600"
+            >
+            <tr>
+                <th class="px-3 py-3">Actividad</th>
+                <th class="px-3 py-3 text-right">Total</th>
+            </tr>
+            </thead>
+
+            <tbody
+              id="monthly-body"
+              class="divide-y divide-slate-100 bg-white"
+            >
+              <tr>
+                <td colspan="3" class="px-4 py-10 text-center">
+                  <p class="text-sm font-medium text-slate-600">
+                    El consolidado aparecerá aquí
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Selecciona una sede y un mes para consultar las actividades.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-3 text-xs text-slate-400">
+          Puedes seleccionar y copiar las celdas de la tabla para pegarlas en Excel.
+        </p>
+
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script src="../scripts/dashboard_monthly/dashboard_monthly.ts"></script>

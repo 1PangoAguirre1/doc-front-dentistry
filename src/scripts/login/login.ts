@@ -1,27 +1,19 @@
 import { getBranches } from '../../lib/api/services/branch';
 import { login } from '../../lib/api/services/auth';
-import type { LoginElements} from './types';
+import type { LoginInput } from '../../lib/api/types/auth';
+import type { LoginElements } from './types';
 import { getLoginElements } from './elements';
 import { setMessage, setPlaceholder, setSubmittingState } from './dom';
 
 function validateCredentials(elements: LoginElements): string | null {
-  const identificationValue = elements.identification.value.trim();
-  const passwordValue = elements.password.value;
-  const branchId = Number(elements.branch.value);
-
-  if (!identificationValue) {
+  if (!elements.identification.value.trim()) {
     elements.identification.focus();
     return 'Ingresa tu cédula o identificación.';
   }
 
-  if (!passwordValue) {
+  if (!elements.password.value) {
     elements.password.focus();
     return 'Ingresa tu contraseña.';
-  }
-
-  if (!elements.branch.value || Number.isNaN(branchId) || branchId <= 0) {
-    elements.branch.focus();
-    return 'Selecciona una sede válida.';
   }
 
   return null;
@@ -33,14 +25,16 @@ async function populateBranches(elements: LoginElements): Promise<void> {
 
   try {
     const { items } = await getBranches();
-    setPlaceholder(elements.branch, 'Selecciona...');
+
+    setPlaceholder(elements.branch, 'Selecciona una sede');
 
     if (!items || items.length === 0) {
-      setMessage(elements.message, 'No hay sedes disponibles.', 'error');
+      elements.branch.disabled = true;
       return;
     }
 
     const fragment = document.createDocumentFragment();
+
     for (const branchItem of items) {
       const option = document.createElement('option');
       option.value = String(branchItem.id);
@@ -52,19 +46,18 @@ async function populateBranches(elements: LoginElements): Promise<void> {
     elements.branch.disabled = false;
   } catch (error) {
     console.error('Error al cargar sedes:', error);
-    setPlaceholder(elements.branch, 'Sin sedes disponibles');
-    setMessage(elements.message, 'No se pudieron cargar las sedes.', 'error');
+    setPlaceholder(elements.branch, 'Sedes no disponibles');
+    elements.branch.disabled = true;
   }
 }
 
 async function onSubmit(event: Event, elements: LoginElements): Promise<void> {
   event.preventDefault();
 
-  if (elements.submitButton.disabled) {
-    return;
-  }
+  if (elements.submitButton.disabled) return;
 
   const validationError = validateCredentials(elements);
+
   if (validationError) {
     setMessage(elements.message, validationError, 'error');
     return;
@@ -74,19 +67,32 @@ async function onSubmit(event: Event, elements: LoginElements): Promise<void> {
   setMessage(elements.message, '', 'neutral');
 
   try {
-    const data = await login({
+    const input: LoginInput = {
       identificationNumber: elements.identification.value.trim(),
       password: elements.password.value,
-      branchId: Number(elements.branch.value),
-    });
+    };
 
-    const dentistName = data?.dentist?.name ?? 'usuario';
-    setMessage(elements.message, `Bienvenido, ${dentistName}. Redirigiendo...`, 'success');
-    elements.password.value = '';
-    window.location.assign('/form_rips');
+    const branchId = Number(elements.branch.value);
+
+    if (elements.branch.value && Number.isInteger(branchId) && branchId > 0) {
+      input.branchId = branchId;
+    }
+
+    const data = await login(input);
+
+    if (data.role === 'dentist') {
+      setMessage(elements.message, `Bienvenido, ${data.dentist.name}. Redirigiendo...`, 'success');
+      window.location.assign('/form_rips');
+      return;
+    }
+
+    setMessage(elements.message, `Bienvenido, ${data.auditor.name}. Redirigiendo...`, 'success');
+    window.location.assign('/dashboard_group');
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : 'Error de conexión con el servidor.';
+    const errorMessage = error instanceof Error
+      ? error.message
+      : 'Error de conexión con el servidor.';
+
     setMessage(elements.message, errorMessage, 'error');
     setSubmittingState(elements, false);
   }
@@ -94,6 +100,7 @@ async function onSubmit(event: Event, elements: LoginElements): Promise<void> {
 
 export function initLogin(): void {
   const elements = getLoginElements();
+
   if (!elements) return;
 
   elements.form.addEventListener('submit', (event) => {

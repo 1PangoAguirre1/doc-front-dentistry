@@ -5,7 +5,9 @@ export async function login(input: LoginInput): Promise<LoginResponse> {
   const payload: ApiLoginPayload = {
     identification_number: input.identificationNumber.trim(),
     password: input.password,
-    branch_id: input.branchId,
+    ...(input.branchId !== undefined && {
+      branch_id: input.branchId,
+    }),
   };
 
   return apiRequest<LoginResponse>('/accounts/login', {
